@@ -33,6 +33,9 @@ so those positions are dead.
 
 Scroll wheels scroll everywhere, page up/down on Navigation, volume on Media.
 
+**Right click:** press left click and Enter together. On the right half those are the two ADD
+keys, side by side under one thumb.
+
 ## Layers
 
 Hold layers are numbered in the order you meet the thumbs, so the layer digit on the display reads

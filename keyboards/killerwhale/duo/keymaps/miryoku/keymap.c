@@ -68,8 +68,8 @@ enum layers { U_BASE, U_MEDIA, U_NAV, U_MOUSE, U_SYM, U_NUM, U_FUN, U_EXTRA, U_T
  *   ADD1 ADD2 TOG              (left: TAB btn1 | right: btn1 ENT)
  *
  * Miryoku thumbs: left SIDE1/SIDE2/ADD1 = ESC SPC TAB, right ADD2/SIDE1/SIDE2 = ENT BSPC DEL.
- * The two ADD keys between them (left ADD2, right ADD1) are left click. The right
- * outer-bottom pinky key keeps a plain DEL.
+ * The two ADD keys between them (left ADD2, right ADD1) are left click, and
+ * left click + ENT together is right click. The right outer-bottom pinky key keeps a plain DEL.
  */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /*
@@ -364,14 +364,16 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [U_BASE] = {ENC_SCROLL}, [U_EXTRA] = {ENC_SCROLL}, [U_TAP] = {ENC_SCROLL}, [U_BUTTON] = {ENC_SCROLL}, [U_NAV] = {ENC_PAGETURN}, [U_MOUSE] = {ENC_SCROLL}, [U_MEDIA] = {ENC_VOLUME}, [U_NUM] = {ENC_SCROLL}, [U_SYM] = {ENC_SCROLL}, [U_FUN] = {ENC_SCROLL}, [U_KW] = {ENC_SCROLL}, [U_GAME] = {ENC_SCROLL},
 };
 
-// Combos for layer toggles and layer escape
+// Combos for layer toggles, layer escape and right click
 const uint16_t PROGMEM kw_combo[]   = {TH_ESC, TH_SPC, COMBO_END};
 const uint16_t PROGMEM tap_combo[]  = {TH_TAB, TH_ENT, COMBO_END};
 const uint16_t PROGMEM esc_combo[]  = {KC_C, KC_COMM, COMBO_END};
+const uint16_t PROGMEM rclk_combo[] = {MS_BTN1, TH_ENT, COMBO_END};
 combo_t                key_combos[] = {
     COMBO(kw_combo, TO(U_KW)),     // ESC + SPC = toggle to KillerWhale layer
     COMBO(tap_combo, TO(U_TAP)),   // TAB + ENT = toggle to Tap layer
     COMBO(esc_combo, TO(U_BASE)),  // C + , = escape to BASE from any sticky layer
+    COMBO(rclk_combo, MS_BTN2),    // left click + ENT = right click
 };
 
 // Key overrides: Shift+Backspace = Delete
