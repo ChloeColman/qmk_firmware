@@ -33,8 +33,8 @@ LAYER_SHORT = {
 }
 LAYER_TITLE = {
     "U_BASE": "0 Base", "U_MEDIA": "1 Media  (hold Esc)", "U_NAV": "2 Navigation  (hold Space)",
-    "U_MOUSE": "3 Mouse  (hold Tab)", "U_FUN": "4 Function  (hold right click)",
-    "U_NUM": "5 Number  (hold Backspace)", "U_SYM": "6 Symbol  (hold Enter)",
+    "U_MOUSE": "3 Mouse  (hold Tab)", "U_SYM": "4 Symbol  (hold Enter)",
+    "U_NUM": "5 Number  (hold Backspace)", "U_FUN": "6 Function  (hold Delete)",
     "U_EXTRA": "7 Extra  (left toggle switch)", "U_TAP": "8 Tap  (Tab+Enter chord)",
     "U_BUTTON": "9 Button  (hold Z or /)", "U_KW": "10 Settings  (Esc+Space chord)",
     "U_GAME": "11 Game  (right toggle switch)",

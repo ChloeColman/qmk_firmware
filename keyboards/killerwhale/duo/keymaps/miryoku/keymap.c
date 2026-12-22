@@ -22,9 +22,9 @@ enum custom_keycodes {
 };
 
 // Layer definitions. Thumb hold layers first, in thumb order left to right
-// (ESC SPC TAB | right-click BSPC ENT = 1..6), so the layer digit on the
+// (ESC SPC TAB | ENT BSPC DEL = 1..6), so the layer digit on the
 // non-USB half's OLED reads sensibly. Then the toggled alpha variants (7..9), then the board layers.
-enum layers { U_BASE, U_MEDIA, U_NAV, U_MOUSE, U_FUN, U_NUM, U_SYM, U_EXTRA, U_TAP, U_BUTTON, U_KW, U_GAME };
+enum layers { U_BASE, U_MEDIA, U_NAV, U_MOUSE, U_SYM, U_NUM, U_FUN, U_EXTRA, U_TAP, U_BUTTON, U_KW, U_GAME };
 
 // Home row mod shortcuts
 #define HRM_A LGUI_T(KC_A)
@@ -42,7 +42,7 @@ enum layers { U_BASE, U_MEDIA, U_NAV, U_MOUSE, U_FUN, U_NUM, U_SYM, U_EXTRA, U_T
 #define TH_TAB LT(U_MOUSE, KC_TAB)
 #define TH_ENT LT(U_SYM, KC_ENT)
 #define TH_BSPC LT(U_NUM, KC_BSPC)
-#define TH_BTN2 LT(U_FUN, MS_BTN2) // tap = right click, hold = Fun layer
+#define TH_DEL LT(U_FUN, KC_DEL)
 
 // Button layer keys
 #define BTN_Z LT(U_BUTTON, KC_Z)
@@ -63,13 +63,13 @@ enum layers { U_BASE, U_MEDIA, U_NAV, U_MOUSE, U_FUN, U_NUM, U_SYM, U_EXTRA, U_T
  *   row 3: outer + 5 (CMD A S D F G   |  H J K L ' SHIFT)
  *   row 4:         5 (    Z X C V B   |  N M , . /     )
  *   SCROLL
- *   SIDE1 SIDE2                (left: ESC SPC  | right: BSPC ENT; SIDE1 is the lower key on the right)
+ *   SIDE1 SIDE2                (left: ESC SPC  | right: BSPC DEL; SIDE1 is the lower key on the right)
  *   DPAD up down left right, JOYSW
- *   ADD1 ADD2 TOG              (left: TAB btn1 | right: btn1 btn2/FUN)
+ *   ADD1 ADD2 TOG              (left: TAB btn1 | right: btn1 ENT)
  *
- * Miryoku thumbs: left SIDE1/SIDE2/ADD1 = ESC SPC TAB, right SIDE2/SIDE1 = ENT BSPC,
- * Fun layer on hold of the right-click key, plain DEL on the right outer-bottom
- * pinky key (the keyball's far-right thumb).
+ * Miryoku thumbs: left SIDE1/SIDE2/ADD1 = ESC SPC TAB, right ADD2/SIDE1/SIDE2 = ENT BSPC DEL.
+ * The two ADD keys between them (left ADD2, right ADD1) are left click. The right
+ * outer-bottom pinky key keeps a plain DEL.
  */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /*
@@ -90,9 +90,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_H, HRM_J, HRM_K, HRM_L, HRM_QUOT, KC_DEL,
         KC_N, KC_M, KC_COMM, RALT_T(KC_DOT), BTN_SLSH,
         SCRL_BTN,
-        TH_BSPC, TH_ENT,
+        TH_BSPC, TH_DEL,
         _______, _______, _______, _______, R_CHMOD,
-        MS_BTN1, TH_BTN2, MO(U_GAME)
+        MS_BTN1, TH_ENT, MO(U_GAME)
     ),
 
     /*
@@ -113,9 +113,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MUTE,
         _______, _______, _______, _______, _______,
         _______,
-        KC_MPLY, KC_MSTP,
+        KC_MPLY, KC_MUTE,
         _______, _______, _______, _______, _______,
-        _______, _______, _______
+        _______, KC_MSTP, _______
     ),
 
     /*
@@ -136,9 +136,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         CW_TOGG, KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, KC_DEL,
         KC_INS, KC_HOME, KC_PGDN, KC_PGUP, KC_END,
         _______,
-        KC_BSPC, KC_ENT,
+        KC_BSPC, KC_DEL,
         _______, _______, _______, _______, _______,
-        _______, _______, _______
+        _______, KC_ENT, _______
     ),
 
     /*
@@ -159,9 +159,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, MS_BTN1, MS_BTN2, MS_BTN3, _______, MS_BTN3,
         _______, _______, _______, _______, _______,
         _______,
-        MS_BTN1, MS_BTN2,
+        MS_BTN1, MS_BTN3,
         _______, _______, _______, _______, _______,
-        _______, _______, _______
+        _______, MS_BTN2, _______
     ),
 
     /*
@@ -275,9 +275,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_H, KC_J, KC_K, KC_L, KC_QUOT, KC_DEL,
         KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH,
         _______,
-        KC_BSPC, KC_ENT,
+        KC_BSPC, KC_DEL,
         _______, _______, _______, _______, _______,
-        _______, _______, _______
+        _______, KC_ENT, _______
     ),
 
     /*
@@ -298,9 +298,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_RSFT, KC_RCTL, KC_LALT, KC_RGUI, MS_BTN3,
         REDO, PASTE, COPY, CUT, UNDO,
         _______,
-        MS_BTN1, MS_BTN2,
+        MS_BTN1, MS_BTN3,
         _______, _______, _______, _______, _______,
-        _______, _______, _______
+        _______, MS_BTN2, _______
     ),
 
     /*

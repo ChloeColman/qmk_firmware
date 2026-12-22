@@ -21,10 +21,10 @@ so those positions are dead.
 
 | Physical key | Left half | Right half |
 |---|---|---|
-| Upper side key | Esc, hold **Media** | Enter, hold **Symbol** |
+| Upper side key | Esc, hold **Media** | Delete, hold **Function** |
 | Lower side key | Space, hold **Navigation** | Backspace, hold **Number** |
 | Inner ADD key | Tab, hold **Mouse** | Left click |
-| Outer ADD key | Left click | Right click, hold **Function** |
+| Outer ADD key | Left click | Enter, hold **Symbol** |
 | Scroll button (under X / .) | Tap middle click, hold scroll mode | same |
 | Outer column, top | Esc | Backspace |
 | Outer column, middle | Tab | Enter |
@@ -44,9 +44,9 @@ Hold layers are numbered in the order you meet the thumbs, so the layer digit on
 | 1 | Media | hold Esc | Media keys on the right home row; RGB on/off, effect, hue and saturation above it, each with its decrease on the number row. Brightness is not here, it lives on Settings because it is set per half |
 | 2 | Navigation | hold Space | Arrows on J K L ', Home/PgDn/PgUp/End below, Caps Word on H, clipboard on the top row, plain Enter/Backspace/Delete on the right thumbs so they auto-repeat |
 | 3 | Mouse | hold Tab | Trackball switches to scroll while held, left/right/middle click on J K L and on the right thumbs |
-| 4 | Function | hold right click | F1 to F12, PrtSc/ScrLk/Pause, Menu Space Tab on the left thumbs |
+| 4 | Symbol | hold Enter | Shifted numpad, ( ) _ on the left thumbs |
 | 5 | Number | hold Backspace | Numpad on the left, brackets and operators around it, . 0 - on the left thumbs |
-| 6 | Symbol | hold Enter | Shifted numpad, ( ) _ on the left thumbs |
+| 6 | Function | hold Delete | F1 to F12, PrtSc/ScrLk/Pause, Menu Space Tab on the left thumbs |
 | 7 | Extra | left toggle switch | Plain QWERTY, no home row mods, Space on both middle thumbs |
 | 8 | Tap | Tab+Enter chord | Plain QWERTY and plain thumbs, mods on the outer columns; both top outer keys together return to Base |
 | 9 | Button | hold Z or / | Undo Cut Copy Paste Redo on the top and bottom rows, mods on the home row, mouse buttons on the thumbs |
@@ -154,7 +154,7 @@ Held on by the right toggle switch, so the switch position is the mode. Plain QW
 row mods, number row for weapons, Shift on the key under X, Ctrl on the outer bottom key, Alt and
 Space on the left thumbs, mouse
 buttons on the ADD keys, arrows on the left dpad if fitted. The right thumbs keep their Base
-bindings (Enter, Backspace). Right hand is free for a separate mouse. The non-USB display shows the
+bindings (Backspace, Delete). Right hand is free for a separate mouse. The non-USB display shows the
 bongo cat while the layer is on.
 
 ## Shared userspace
